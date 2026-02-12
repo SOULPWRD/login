@@ -2,11 +2,9 @@ import { h } from "../html.js";
 
 const { span, form, input, div, button, label } = h;
 
-function createLogin({ config = {} } = {}) {
-  const {} = config;
-
-  return div({ class: "w-50" }, [
-    form([
+function createLogin({ errors = {} } = {}) {
+  return div({ class: "w-50", "hx-swap": "innerHTML", "hx-target": "body" }, [
+    form({ "hx-post": "/login" }, [
       div({ class: "mb-2 needs-validation" }, [
         label({ for: "auth-form-email", class: "form-label" }, "Email address"),
         input({
@@ -21,9 +19,10 @@ function createLogin({ config = {} } = {}) {
           "hx-swap": "innerHTML",
           "hx-trigger": "keyup changed delay:400ms",
           "hx-target": "#email-hint",
+          "hx-sync": "closest form:abort",
           autocomplete: "off",
         }),
-        div({ id: "email-hint", class: "text-danger" }),
+        div({ id: "email-hint", class: "text-danger" }, [errors.email ?? ""]),
       ]),
 
       button({ type: "submit", class: "btn btn-primary w-100" }, "Continue"),
